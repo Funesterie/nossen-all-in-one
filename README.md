@@ -10,6 +10,15 @@ inspectable modules for agentic workflows, MCP-style tool contracts, orchestrati
 browser/media control abstractions, worker supervision, memory helpers, safety
 preflight utilities, and developer automation.
 
+## Install
+
+```bash
+npm install @nossen/all-in-one
+```
+
+This repository is the public documentation, mock examples, schemas, and safety
+surface for the package train.
+
 ---
 
 ## What it is
@@ -46,7 +55,7 @@ draws a hard line between **public contracts** and **private production handlers
 | --- | --- |
 | Meta | `@nossen/all-in-one` |
 | Orchestration | `@nossen/qflush`, `@nossen/qflush-runner`, `@nossen/rome` |
-| MCP contracts | `@nossen/mcp-*` (control, media bridge, tool manifest, public endpoints, job queue, memory graph, worker supervisor, security preflight, web drafts) |
+| MCP contracts | `@nossen/mcp-*` packages |
 | Routing / pipeline | `@nossen/bat`, `@nossen/dragon`, `@nossen/beam` |
 | Data / utilities | `@nossen/freeland`, `@nossen/morphing`, `@nossen/spyder`, `@nossen/zen` |
 | Tooling | `a11-coder` |

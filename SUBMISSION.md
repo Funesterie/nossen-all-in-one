@@ -19,11 +19,7 @@ stays private behind those contracts.
 
 ## GitHub repository
 
-`https://github.com/Funesterie/nossen-all-in-one`
-
-> Placeholder — repository not yet created. The public file tree is prepared
-> locally and will be pushed after manual approval (see
-> [PUBLISH_CHECKLIST.md](PUBLISH_CHECKLIST.md)).
+Public repository: https://github.com/Funesterie/nossen-all-in-one
 
 ## npm
 
