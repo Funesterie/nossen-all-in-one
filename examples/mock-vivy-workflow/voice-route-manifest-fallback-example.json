@@ -1,0 +1,8 @@
+{
+  "providerRequested": "elevenlabs",
+  "providerUsed": "xtts",
+  "rvcApplied": true,
+  "personaApplied": false,
+  "fallbackUsed": true,
+  "fallbackReason": "elevenlabs_timeout"
+}

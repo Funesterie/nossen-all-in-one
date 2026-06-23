@@ -1,0 +1,106 @@
+{
+  "flow": "mock-browser-control",
+  "mock": true,
+  "dryRun": true,
+  "description": "Bounded, dry-run browser-control loop. No real automation is performed.",
+  "steps": [
+    {
+      "step": 1,
+      "action": "list-sources",
+      "tool": "qflush_sources_status",
+      "input": {},
+      "output": {
+        "ok": true,
+        "mock": true,
+        "sources": [
+          { "id": "win-0001", "title": "Mock Window A", "available": true },
+          { "id": "win-0002", "title": "Mock Window B", "available": false }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "action": "select-source",
+      "tool": "qflush_sources_select",
+      "input": { "sourceId": "win-0001" },
+      "output": { "ok": true, "mock": true, "selected": "win-0001" }
+    },
+    {
+      "step": 3,
+      "action": "capture-window",
+      "tool": "qflush_window_capture",
+      "input": { "sourceId": "win-0001", "dryRun": true },
+      "output": {
+        "ok": true,
+        "mock": true,
+        "image": null,
+        "message": "Mock capture returned. No real browser access is performed."
+      }
+    },
+    {
+      "step": 4,
+      "action": "analyze-screen",
+      "tool": "qflush_media_analyze",
+      "input": { "ref": "capture://win-0001", "kind": "screen" },
+      "output": {
+        "ok": true,
+        "mock": true,
+        "analysis": {
+          "regions": [{ "label": "button:submit", "x": 120, "y": 340, "w": 80, "h": 28 }]
+        }
+      }
+    },
+    {
+      "step": 5,
+      "action": "propose-bounded-click",
+      "tool": "qflush_mouse_click",
+      "input": {
+        "x": 160,
+        "y": 354,
+        "bounds": { "w": 1280, "h": 720 },
+        "dryRun": false
+      },
+      "output": {
+        "ok": true,
+        "mock": true,
+        "withinBounds": true,
+        "proposed": true,
+        "note": "Within bounds. Awaiting dry-run / confirmation before any real action."
+      }
+    },
+    {
+      "step": 6,
+      "action": "dry-run-click",
+      "tool": "qflush_mouse_click",
+      "input": {
+        "x": 160,
+        "y": 354,
+        "bounds": { "w": 1280, "h": 720 },
+        "dryRun": true
+      },
+      "output": {
+        "ok": true,
+        "mock": true,
+        "action": "click",
+        "x": 160,
+        "y": 354,
+        "withinBounds": true,
+        "dryRun": true,
+        "message": "Mock click planned (dry-run). No real input generated."
+      }
+    },
+    {
+      "step": 7,
+      "action": "after-action-log",
+      "trace": {
+        "before": { "selectedSource": "win-0001", "ts": "T+0ms" },
+        "after": {
+          "executed": false,
+          "reason": "dry-run",
+          "plannedClick": { "x": 160, "y": 354 },
+          "ts": "T+12ms"
+        }
+      }
+    }
+  ]
+}

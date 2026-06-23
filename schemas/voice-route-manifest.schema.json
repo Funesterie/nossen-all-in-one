@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Funesterie/nossen-all-in-one/schemas/voice-route-manifest.schema.json",
+  "title": "Voice Route Manifest",
+  "description": "Auditable record of a Vivy voice render: requested vs used provider, persona/RVC application, and fallback reporting.",
+  "type": "object",
+  "required": [
+    "providerRequested",
+    "providerUsed",
+    "rvcApplied",
+    "personaApplied",
+    "fallbackUsed",
+    "fallbackReason"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "providerRequested": {
+      "type": "string",
+      "description": "Provider originally requested (e.g. elevenlabs)."
+    },
+    "providerUsed": {
+      "type": "string",
+      "description": "Provider actually used after routing/fallback (e.g. elevenlabs, xtts)."
+    },
+    "rvcApplied": {
+      "type": "boolean",
+      "description": "Whether RVC voice conversion was applied."
+    },
+    "personaApplied": {
+      "type": "boolean",
+      "description": "Whether the persona was applied. May be false when a fallback provider can't apply it."
+    },
+    "fallbackUsed": {
+      "type": "boolean",
+      "description": "True if routing fell back from the requested provider."
+    },
+    "fallbackReason": {
+      "type": ["string", "null"],
+      "description": "Machine-readable reason for fallback (e.g. elevenlabs_timeout), or null."
+    },
+    "segments": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of rendered segments."
+    },
+    "mixEngine": {
+      "type": "string",
+      "description": "Identifier of the mix engine used (e.g. D40)."
+    },
+    "output": {
+      "type": "string",
+      "description": "Output artifact name (e.g. vivy-final.mp3)."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "fallbackUsed": { "const": true } } },
+      "then": { "properties": { "fallbackReason": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "fallbackUsed": { "const": false } } },
+      "then": { "properties": { "fallbackReason": { "type": "null" } } }
+    }
+  ]
+}

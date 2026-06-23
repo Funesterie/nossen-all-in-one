@@ -1,0 +1,11 @@
+{
+  "providerRequested": "elevenlabs",
+  "providerUsed": "elevenlabs",
+  "rvcApplied": true,
+  "personaApplied": true,
+  "fallbackUsed": false,
+  "fallbackReason": null,
+  "segments": 9,
+  "mixEngine": "D40",
+  "output": "vivy-final.mp3"
+}

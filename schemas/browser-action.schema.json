@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Funesterie/nossen-all-in-one/schemas/browser-action.schema.json",
+  "title": "Bounded Browser Action",
+  "description": "A bounded, dry-runnable browser/input action. Coordinates must fall within declared bounds; sensitive actions require dryRun/confirmation.",
+  "type": "object",
+  "required": ["action", "bounds"],
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "type": "string",
+      "description": "Action kind.",
+      "enum": ["click", "move", "keyboard-macro", "keyboard-pilot", "capture"]
+    },
+    "x": { "type": "number", "minimum": 0, "description": "X coordinate (required for pointer actions)." },
+    "y": { "type": "number", "minimum": 0, "description": "Y coordinate (required for pointer actions)." },
+    "bounds": {
+      "type": "object",
+      "description": "Allowed bounding box; coordinates must fall inside it.",
+      "required": ["w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "macro": { "type": "string", "description": "Whitelisted macro name (for keyboard-macro)." },
+    "sequence": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Bounded key sequence (for keyboard-pilot)."
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "If true, plan the action without performing it. Public mocks behave as if always true.",
+      "default": true
+    },
+    "requireConfirmation": {
+      "type": "boolean",
+      "description": "If true, a real handler must obtain explicit confirmation before acting.",
+      "default": true
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "action": { "enum": ["click", "move"] } } },
+      "then": { "required": ["x", "y"] }
+    },
+    {
+      "if": { "properties": { "action": { "const": "keyboard-macro" } } },
+      "then": { "required": ["macro"] }
+    }
+  ]
+}

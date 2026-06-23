@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Funesterie/nossen-all-in-one/schemas/mcp-tool.schema.json",
+  "title": "MCP Tool Definition",
+  "description": "Shape of a single tool returned by tools/list and invoked via tools/call.",
+  "type": "object",
+  "required": ["name", "description", "inputSchema"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Unique tool name (snake_case).",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of what the tool does and its safety posture.",
+      "minLength": 1
+    },
+    "inputSchema": {
+      "type": "object",
+      "description": "JSON Schema describing the tool's arguments object.",
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "object" },
+        "properties": { "type": "object" },
+        "required": { "type": "array", "items": { "type": "string" } },
+        "additionalProperties": { "type": "boolean" }
+      }
+    },
+    "mockOnly": {
+      "type": "boolean",
+      "description": "True if this tool is mock-only in the public repo (no real side effects).",
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "example": "vivy-prompt-sanitizer",
+  "mock": true,
+  "rules": [
+    "Metadata must not be sent to TTS.",
+    "Parenthetical instrumental cues must not be sent to TTS.",
+    "Style prompts must not be sung.",
+    "Strip Genre / Instrumentale / Production lines, section markers, markdown bullets, and bold."
+  ],
+  "input": "**Genre:** Pop/Rock\n**Instrumentale:** Piano, guitar\n[Intro]\n(piano, ocean ambience)\nLyrics here",
+  "output": "Lyrics here",
+  "stripped": [
+    { "type": "metadata-line", "value": "**Genre:** Pop/Rock" },
+    { "type": "metadata-line", "value": "**Instrumentale:** Piano, guitar" },
+    { "type": "section-marker", "value": "[Intro]" },
+    { "type": "instrumental-cue", "value": "(piano, ocean ambience)" }
+  ]
+}
